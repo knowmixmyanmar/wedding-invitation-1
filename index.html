@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="my" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>မင်္ဂလာဖိတ်ကြားလွှာ | Aung Aung & Thiri May Wedding Invitation</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Burmese (Pyidaungsu, Noto Sans Myanmar) & English (Cormorant Garamond, Montserrat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Pyidaungsu:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FCF9F2',
+                        cream: '#F5EFE6',
+                        gold: {
+                            light: '#DFC48D',
+                            DEFAULT: '#B89758',
+                            dark: '#8E7037'
+                        },
+                        sage: {
+                            light: '#E3EAE4',
+                            DEFAULT: '#7A9182',
+                            dark: '#4F6356'
+                        },
+                        blush: {
+                            light: '#F9ECEC',
+                            DEFAULT: '#D4A5A5'
+                        },
+                        charcoal: '#2C2A29'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', '"Pyidaungsu"', '"Noto Sans Myanmar"', 'sans-serif'],
+                        myanmar: ['"Pyidaungsu"', '"Noto Sans Myanmar"', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'fade-in-up': 'fadeInUp 0.9s ease-out forwards'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle ornamental background & scrollbar styling */
+        body {
+            background-color: #FCF9F2;
+            color: #2C2A29;
+            font-family: 'Montserrat', 'Noto Sans Myanmar', sans-serif;
+            overflow-x: hidden;
+        }
+        .myanmar-text {
+            font-family: 'Pyidaungsu', 'Noto Sans Myanmar', sans-serif;
+            line-height: 1.85;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #8E7037 0%, #C8A96A 50%, #8E7037 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .ornate-border {
+            border: 1px solid rgba(184, 151, 88, 0.45);
+            box-shadow: 0 10px 35px -10px rgba(142, 112, 55, 0.12);
+        }
+        /* Subtle floral background pattern */
+        .floral-bg {
+            background-image: radial-gradient(rgba(184, 151, 88, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="floral-bg antialiased selection:bg-gold-light selection:text-charcoal">
+
+    <!-- Floating Background Music Button -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2">
+        <div id="music-tooltip" class="hidden sm:block bg-white/95 backdrop-blur-sm text-xs text-charcoal px-3 py-1.5 rounded-full shadow-md border border-gold/30 transition-opacity duration-300">
+            🎵 နောက်ခံတေးဂီတ ဖွင့်ရန် နှိပ်ပါ
+        </div>
+        <button id="music-toggle-btn" aria-label="Toggle Background Music"
+            class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-dark text-white shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-300 ring-4 ring-gold/20">
+            <!-- Music Note Icon (Paused state) -->
+            <svg id="icon-music-off" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+            </svg>
+            <!-- Equalizer / Playing Icon -->
+            <svg id="icon-music-on" class="w-5 h-5 hidden animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+                <rect x="4" y="10" width="2.5" height="8" rx="1"/>
+                <rect x="8.5" y="6" width="2.5" height="12" rx="1"/>
+                <rect x="13" y="9" width="2.5" height="9" rx="1"/>
+                <rect x="17.5" y="4" width="2.5" height="14" rx="1"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Custom Toast Notification Box (Replaces alert) -->
+    <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 transform -translate-y-24 opacity-0 transition-all duration-500 pointer-events-none w-[90%] max-w-md">
+        <div class="bg-white/95 backdrop-blur-md border border-gold/40 shadow-xl rounded-2xl px-5 py-3.5 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sage-light text-sage-dark flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </span>
+            <p id="toast-message" class="text-sm text-charcoal myanmar-text font-medium"></p>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 1. HERO SECTION                                           -->
+    <!-- ========================================================= -->
+    <header class="relative min-h-screen flex items-center justify-center px-4 py-12 sm:py-16 overflow-hidden">
+        <!-- Decorative Corner Botanical SVG Top-Left -->
+        <svg class="absolute top-0 left-0 w-40 sm:w-64 h-40 sm:h-64 text-gold/30 pointer-events-none" viewBox="0 0 200 200" fill="none">
+            <path d="M0 0 C60 10, 90 50, 110 110 C50 90, 10 60, 0 0 Z" fill="currentColor" opacity="0.25"/>
+            <path d="M0 20 C80 25, 130 75, 150 150" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="65" cy="45" r="4" fill="#7A9182" opacity="0.5"/>
+            <circle cx="45" cy="70" r="3" fill="#D4A5A5" opacity="0.6"/>
+            <circle cx="95" cy="85" r="5" fill="#B89758" opacity="0.4"/>
+        </svg>
+
+        <!-- Decorative Corner Botanical SVG Bottom-Right -->
+        <svg class="absolute bottom-0 right-0 w-40 sm:w-64 h-40 sm:h-64 text-gold/30 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="none">
+            <path d="M0 0 C60 10, 90 50, 110 110 C50 90, 10 60, 0 0 Z" fill="currentColor" opacity="0.25"/>
+            <path d="M0 20 C80 25, 130 75, 150 150" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="65" cy="45" r="4" fill="#7A9182" opacity="0.5"/>
+            <circle cx="45" cy="70" r="3" fill="#D4A5A5" opacity="0.6"/>
+        </svg>
+
+        <!-- Main Hero Invitation Card -->
+        <div class="relative z-10 w-full max-w-2xl bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-12 ornate-border text-center animate-fade-in-up">
+            <!-- Inner Gold Double Line Frame -->
+            <div class="border border-gold/35 rounded-2xl p-6 sm:p-10 relative">
+                
+                <!-- Top Monogram Emblem -->
+                <div class="w-16 h-16 mx-auto mb-5 rounded-full border border-gold/60 bg-ivory flex items-center justify-center shadow-inner animate-float">
+                    <span class="font-serif text-2xl font-semibold tracking-widest text-gold-dark">A&amp;T</span>
+                </div>
+
+                <!-- Save The Date Header -->
+                <p class="uppercase tracking-[0.28em] text-xs sm:text-sm text-sage-dark font-medium mb-2">
+                    Save The Date
+                </p>
+                <p class="myanmar-text text-sm sm:text-base text-gold-dark font-semibold mb-6">
+                    မင်္ဂလာအခမ်းအနား ဖိတ်ကြားလွှာ
+                </p>
+
+                <!-- Couple Names (Burmese & English) -->
+                <div class="space-y-3 my-6">
+                    <h1 class="myanmar-text text-2xl sm:text-4xl font-bold text-charcoal tracking-wide">
+                        မောင်အောင်အောင်
+                    </h1>
+                    <div class="flex items-center justify-center gap-3 text-gold">
+                        <span class="h-[1px] w-10 sm:w-16 bg-gold/50"></span>
+                        <span class="font-serif italic text-xl sm:text-2xl">&amp;</span>
+                        <span class="h-[1px] w-10 sm:w-16 bg-gold/50"></span>
+                    </div>
+                    <h1 class="myanmar-text text-2xl sm:text-4xl font-bold text-charcoal tracking-wide">
+                        မသီရိမေ
+                    </h1>
+
+                    <p class="font-serif italic text-xl sm:text-3xl gold-gradient-text font-semibold pt-2">
+                        Aung Aung &amp; Thiri May
+                    </p>
+                </div>
+
+                <!-- Divider Ornament -->
+                <div class="my-6 flex items-center justify-center gap-2 text-gold/70">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                    <span class="w-24 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent"></span>
+                    <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="w-24 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                </div>
+
+                <!-- Wedding Date Banner -->
+                <div class="bg-ivory/90 rounded-2xl py-4 px-5 border border-gold/25 mb-6">
+                    <p class="font-serif text-lg sm:text-2xl font-semibold text-charcoal tracking-wider">
+                        SUNDAY, JANUARY 24, 2027
+                    </p>
+                    <p class="myanmar-text text-sm sm:text-base text-sage-dark mt-1 font-medium">
+                        ၂၀၂၇ ခုနှစ်၊ ဇန်နဝါရီလ (၂၄) ရက်၊ တနင်္ဂနွေနေ့
+                    </p>
+                </div>
+
+                <!-- Romantic Quote -->
+                <blockquote class="max-w-md mx-auto">
+                    <p class="font-serif italic text-base sm:text-lg text-charcoal/80">
+                        “Two souls with but a single thought, two hearts that beat as one.”
+                    </p>
+                    <p class="myanmar-text text-xs sm:text-sm text-charcoal/70 mt-1.5">
+                        “နှလုံးသားနှစ်ခု ပေါင်းစည်း၍ ဘဝခရီးလမ်းကို အတူတကွ လျှောက်လှမ်းကြမည့် မင်္ဂလာနေ့ရက်လေးသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။”
+                    </p>
+                </blockquote>
+
+                <!-- Scroll Down CTA -->
+                <div class="mt-8">
+                    <a href="#details" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-gold-dark hover:text-charcoal transition-colors font-medium">
+                        <span>အသေးစိတ်ကြည့်ရှုရန်</span>
+                        <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- 2. LIVE COUNTDOWN TIMER SECTION                           -->
+    <!-- ========================================================= -->
+    <section class="py-12 px-4">
+        <div class="max-w-3xl mx-auto bg-gradient-to-r from-cream via-white to-cream rounded-3xl p-6 sm:p-10 ornate-border text-center">
+            <p class="uppercase tracking-[0.22em] text-xs text-sage-dark font-semibold">Counting Down To Forever</p>
+            <h2 class="myanmar-text text-xl sm:text-2xl font-bold text-charcoal mt-1 mb-6">
+                မင်္ဂလာအချိန်အခါသို့ ရောက်ရှိရန်
+            </h2>
+
+            <div class="grid grid-cols-4 gap-2 sm:gap-5 max-w-lg mx-auto" id="countdown-grid">
+                <div class="bg-ivory border border-gold/30 rounded-2xl p-3 sm:p-5 shadow-sm">
+                    <span id="cd-days" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-dark">00</span>
+                    <span class="block text-[11px] sm:text-xs uppercase tracking-wider text-charcoal/70 mt-1">Days</span>
+                    <span class="block myanmar-text text-[11px] text-sage-dark">ရက်</span>
+                </div>
+                <div class="bg-ivory border border-gold/30 rounded-2xl p-3 sm:p-5 shadow-sm">
+                    <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-dark">00</span>
+                    <span class="block text-[11px] sm:text-xs uppercase tracking-wider text-charcoal/70 mt-1">Hours</span>
+                    <span class="block myanmar-text text-[11px] text-sage-dark">နာရီ</span>
+                </div>
+                <div class="bg-ivory border border-gold/30 rounded-2xl p-3 sm:p-5 shadow-sm">
+                    <span id="cd-minutes" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-dark">00</span>
+                    <span class="block text-[11px] sm:text-xs uppercase tracking-wider text-charcoal/70 mt-1">Mins</span>
+                    <span class="block myanmar-text text-[11px] text-sage-dark">မိနစ်</span>
+                </div>
+                <div class="bg-ivory border border-gold/30 rounded-2xl p-3 sm:p-5 shadow-sm">
+                    <span id="cd-seconds" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-dark">00</span>
+                    <span class="block text-[11px] sm:text-xs uppercase tracking-wider text-charcoal/70 mt-1">Secs</span>
+                    <span class="block myanmar-text text-[11px] text-sage-dark">စက္ကန့်</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. FORMAL INVITATION DETAILS & PARENTS' NAMES             -->
+    <!-- ========================================================= -->
+    <section id="details" class="py-12 px-4">
+        <div class="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-12 ornate-border">
+            <div class="text-center mb-8">
+                <span class="inline-block px-4 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-medium tracking-wider uppercase mb-2">
+                    Wedding Invitation
+                </span>
+                <h2 class="myanmar-text text-2xl sm:text-3xl font-bold text-charcoal">
+                    မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ
+                </h2>
+            </div>
+
+            <!-- Parents' Names Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <!-- Groom's Parents -->
+                <div class="bg-ivory/80 rounded-2xl p-5 sm:p-6 border border-gold/25 text-center">
+                    <p class="text-xs uppercase tracking-widest text-gold-dark font-semibold mb-2">Groom's Parents</p>
+                    <p class="myanmar-text text-base sm:text-lg font-bold text-charcoal">
+                        ဦးကျော်ဇင် + ဒေါ်ခင်မာလာ
+                    </p>
+                    <p class="myanmar-text text-xs sm:text-sm text-charcoal/75 mt-1">
+                        (အမှတ်-၁၂၊ ပြည်လမ်း၊ မရမ်းကုန်းမြို့နယ်၊ ရန်ကုန်မြို့)
+                    </p>
+                    <p class="myanmar-text text-sm text-sage-dark font-medium mt-2">
+                        တို့၏ သားကြီး
+                    </p>
+                    <p class="myanmar-text text-lg font-bold text-gold-dark mt-1">
+                        မောင်အောင်အောင်
+                    </p>
+                    <p class="font-serif text-sm text-charcoal/70">B.E (Civil)</p>
+                </div>
+
+                <!-- Bride's Parents -->
+                <div class="bg-ivory/80 rounded-2xl p-5 sm:p-6 border border-gold/25 text-center">
+                    <p class="text-xs uppercase tracking-widest text-gold-dark font-semibold mb-2">Bride's Parents</p>
+                    <p class="myanmar-text text-base sm:text-lg font-bold text-charcoal">
+                        ဦးသန်းထွန်း + ဒေါ်နွယ်နွယ်ဝင်း
+                    </p>
+                    <p class="myanmar-text text-xs sm:text-sm text-charcoal/75 mt-1">
+                        (အမှတ်-၄၅၊ ဓမ္မစေတီလမ်း၊ ဗဟန်းမြို့နယ်၊ ရန်ကုန်မြို့)
+                    </p>
+                    <p class="myanmar-text text-sm text-sage-dark font-medium mt-2">
+                        တို့၏ သမီးထွေး
+                    </p>
+                    <p class="myanmar-text text-lg font-bold text-gold-dark mt-1">
+                        မသီရိမေ
+                    </p>
+                    <p class="font-serif text-sm text-charcoal/70">B.Com (Hons)</p>
+                </div>
+            </div>
+
+            <!-- Invitation Message -->
+            <p class="myanmar-text text-center text-sm sm:text-base text-charcoal/85 max-w-xl mx-auto mb-10">
+                တို့၏ မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် နှစ်ဖက်သော မိဘများနှင့် 
+                သတို့သား၊ သတို့သမီးတို့မှ ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်။
+            </p>
+
+            <!-- Event Schedule & Venue Box -->
+            <div class="bg-gradient-to-b from-ivory to-cream/70 rounded-2xl p-6 sm:p-8 border border-gold/35 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                    <!-- Date -->
+                    <div class="space-y-1.5">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-white border border-gold/40 flex items-center justify-center text-gold-dark shadow-sm">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xs uppercase tracking-wider text-sage-dark font-semibold">Date / နေ့ရက်</h3>
+                        <p class="myanmar-text text-sm sm:text-base font-bold text-charcoal">၂၀၂၇ ခုနှစ်၊ ဇန်နဝါရီလ (၂၄) ရက်</p>
+                        <p class="text-xs text-charcoal/70">Sunday, January 24, 2027</p>
+                    </div>
+
+                    <!-- Time -->
+                    <div class="space-y-1.5">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-white border border-gold/40 flex items-center justify-center text-gold-dark shadow-sm">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xs uppercase tracking-wider text-sage-dark font-semibold">Time / အချိန်</h3>
+                        <p class="myanmar-text text-sm sm:text-base font-bold text-charcoal">နံနက် ၉:၀၀ နာရီ မှ ၁၁:၀၀ နာရီ အထိ</p>
+                        <p class="text-xs text-charcoal/70">09:00 AM – 11:00 AM</p>
+                    </div>
+
+                    <!-- Venue -->
+                    <div class="space-y-1.5">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-white border border-gold/40 flex items-center justify-center text-gold-dark shadow-sm">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xs uppercase tracking-wider text-sage-dark font-semibold">Venue / နေရာ</h3>
+                        <p class="myanmar-text text-sm sm:text-base font-bold text-charcoal">Lotte Hotel Yangon</p>
+                        <p class="text-xs text-charcoal/70">Crystal Ballroom, Pyay Road, Yangon</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons: Google Maps & Add to Calendar -->
+                <div class="pt-4 border-t border-gold/20 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <a href="https://maps.google.com/?q=Lotte+Hotel+Yangon" target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gold-dark hover:bg-charcoal text-white text-sm font-medium shadow-md transition-all duration-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                        </svg>
+                        <span class="myanmar-text">Google Maps တွင်ကြည့်ရန်</span>
+                    </a>
+
+                    <button id="add-calendar-btn" type="button"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-sage-light text-sage-dark border border-sage/40 text-sm font-medium shadow-sm transition-all duration-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span class="myanmar-text">Calendar တွင် မှတ်သားရန်</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. OUR STORY & PHOTO GALLERY                              -->
+    <!-- ========================================================= -->
+    <section class="py-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <p class="uppercase tracking-[0.25em] text-xs text-sage-dark font-semibold">Our Moments</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1">Pre-Wedding Gallery</h2>
+                <p class="myanmar-text text-sm text-charcoal/70 mt-2">
+                    အမှတ်တရ ပုံရိပ်လေးများ (မိမိတို့၏ Pre-wedding ဓာတ်ပုံများကို ဤနေရာတွင် အစားထိုးထည့်သွင်းနိုင်ပါသည်)
+                </p>
+            </div>
+
+            <!-- Photo Grid with Clean Fallback Placeholders -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                <!-- Photo 1 -->
+                <div class="group bg-white p-3 rounded-2xl ornate-border overflow-hidden">
+                    <div class="aspect-[4/5] rounded-xl overflow-hidden bg-cream relative">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" 
+                             onerror="this.src='https://placehold.co/600x750/F5EFE6/8E7037?text=Pre-Wedding+Photo+1'"
+                             alt="Pre-wedding moment 1" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <p class="font-serif italic text-center text-sm text-charcoal/80 mt-3">“The Beginning of Forever”</p>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="group bg-white p-3 rounded-2xl ornate-border overflow-hidden">
+                    <div class="aspect-[4/5] rounded-xl overflow-hidden bg-cream relative">
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" 
+                             onerror="this.src='https://placehold.co/600x750/F5EFE6/8E7037?text=Pre-Wedding+Photo+2'"
+                             alt="Pre-wedding moment 2" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <p class="font-serif italic text-center text-sm text-charcoal/80 mt-3">“Hand in Hand, Heart to Heart”</p>
+                </div>
+
+                <!-- Photo 3 -->
+                <div class="group bg-white p-3 rounded-2xl ornate-border overflow-hidden sm:col-span-2 md:col-span-1">
+                    <div class="aspect-[4/5] rounded-xl overflow-hidden bg-cream relative">
+                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=600&q=80" 
+                             onerror="this.src='https://placehold.co/600x750/F5EFE6/8E7037?text=Pre-Wedding+Photo+3'"
+                             alt="Pre-wedding moment 3" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <p class="font-serif italic text-center text-sm text-charcoal/80 mt-3">“Counting Days Until We Say I Do”</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. INTERACTIVE RSVP & LIVE WISHES GUESTBOOK               -->
+    <!-- ========================================================= -->
+    <section id="rsvp" class="py-12 px-4">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left: Google Form RSVP Hub & Live Wish Preview (7 Cols) -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 ornate-border space-y-6">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-sage-dark font-semibold">R.S.V.P</span>
+                    <h2 class="myanmar-text text-xl sm:text-2xl font-bold text-charcoal mt-1">
+                        Google Form ဖြင့် တက်ရောက်မှု အတည်ပြုရန်
+                    </h2>
+                    <p class="myanmar-text text-xs sm:text-sm text-charcoal/70 mt-1">
+                        ဧည့်သည်များအနေဖြင့် အောက်ပါ Google Form ခလုတ်မှတစ်ဆင့် တက်ရောက်မည်/မတက်ရောက်နိုင်ပါ စာရင်းကို ဖြည့်သွင်းပေးပါရန် မေတ္တာရပ်ခံအပ်ပါသည်။
+                    </p>
+                </div>
+
+                <!-- Primary Google Form Action Buttons & Embed Toggle -->
+                <div class="bg-ivory/90 border border-gold/30 rounded-2xl p-4 sm:p-5 space-y-3">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <!-- Direct Google Form Link (Replace YOUR_FORM_ID with your actual Google Form ID) -->
+                        <a id="google-form-direct-link"
+                           href="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-white font-medium text-sm shadow-md hover:opacity-95 transition-all duration-300 myanmar-text">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                            <span>Google Form ဖွင့်၍ RSVP ဖြည့်မည်</span>
+                        </a>
+
+                        <!-- Toggle Embedded Form Inside Page -->
+                        <button id="toggle-embed-form-btn"
+                                type="button"
+                                class="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-white hover:bg-sage-light text-sage-dark border border-sage/40 font-medium text-sm shadow-sm transition-all duration-300 myanmar-text">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                            </svg>
+                            <span id="embed-btn-label">စာမျက်နှာထဲတွင် ဖြည့်မည်</span>
+                        </button>
+                    </div>
+
+                    <p class="myanmar-text text-[11px] sm:text-xs text-charcoal/65">
+                        * ကုဒ်ထဲရှိ <code class="px-1.5 py-0.5 rounded bg-cream text-gold-dark font-mono">YOUR_FORM_ID</code> နေရာတွင် မိမိ Google Form ID ကို ထည့်သွင်းပြီးမှ အသုံးပြုပါ။
+                    </p>
+                </div>
+
+                <!-- Optional Embedded Google Form Iframe Container -->
+                <div id="embedded-form-container" class="hidden rounded-2xl overflow-hidden border border-gold/35 bg-ivory">
+                    <div class="px-4 py-2.5 bg-cream/80 border-b border-gold/20 flex items-center justify-between">
+                        <span class="myanmar-text text-xs font-semibold text-gold-dark">Google Form (Embedded View)</span>
+                        <button id="close-embed-form-btn" type="button" class="text-xs text-charcoal/70 hover:text-charcoal myanmar-text">
+                            ပိတ်ရန် ✕
+                        </button>
+                    </div>
+                    <iframe id="google-form-iframe"
+                            src="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true"
+                            class="w-full h-[520px] border-0"
+                            loading="lazy"
+                            title="Wedding RSVP Google Form">
+                        Loading Google Form...
+                    </iframe>
+                </div>
+
+                <!-- Quick Local Wish Preview Form (Immediate Visual Feedback on Page) -->
+                <div class="pt-4 border-t border-gold/25">
+                    <h3 class="myanmar-text text-base font-bold text-charcoal mb-1">
+                        ဆုတောင်းစကား ချက်ချင်းတင်ရန် (Live Wish Preview)
+                    </h3>
+                    <p class="myanmar-text text-xs text-charcoal/65 mb-4">
+                        ဤနေရာတွင် ရေးသားပါက ဘေးဘက် ဆုတောင်းလွှာပေါ်တွင် ချက်ချင်းမြင်ရမည်ဖြစ်ပြီး၊ တရားဝင် RSVP စာရင်းအတွက် အထက်ပါ Google Form ကိုလည်း ဖြည့်သွင်းပေးပါ။
+                    </p>
+
+                    <form id="rsvp-form" class="space-y-4">
+                        <!-- Guest Name -->
+                        <div>
+                            <label for="guest-name" class="block myanmar-text text-sm font-medium text-charcoal mb-1">
+                                အမည် (Your Name) <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="guest-name" required placeholder="ဥပမာ - ကိုမင်းခန့် / မစုမြတ်"
+                                   class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/35 focus:outline-none focus:ring-2 focus:ring-gold/50 text-sm myanmar-text">
+                        </div>
+
+                        <!-- Phone or Email -->
+                        <div>
+                            <label for="guest-contact" class="block myanmar-text text-sm font-medium text-charcoal mb-1">
+                                ဖုန်းနံပါတ် သို့မဟုတ် Viber (Phone / Contact)
+                            </label>
+                            <input type="text" id="guest-contact" placeholder="09-xxxxxxxxx"
+                                   class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/35 focus:outline-none focus:ring-2 focus:ring-gold/50 text-sm">
+                        </div>
+
+                        <!-- Attending Status & Guest Count -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="attending-status" class="block myanmar-text text-sm font-medium text-charcoal mb-1">
+                                    တက်ရောက်မည့် အခြေအနေ <span class="text-red-500">*</span>
+                                </label>
+                                <select id="attending-status"
+                                        class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/35 focus:outline-none focus:ring-2 focus:ring-gold/50 text-sm myanmar-text">
+                                    <option value="တက်ရောက်ပါမည်">✨ တက်ရောက်ပါမည် (Joyfully Accepts)</option>
+                                    <option value="မတက်ရောက်နိုင်ပါ">💐 မတက်ရောက်နိုင်ပါ (Regretfully Declines)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="guest-count" class="block myanmar-text text-sm font-medium text-charcoal mb-1">
+                                    တက်ရောက်မည့် ဦးရေ
+                                </label>
+                                <select id="guest-count"
+                                        class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/35 focus:outline-none focus:ring-2 focus:ring-gold/50 text-sm myanmar-text">
+                                    <option value="၁ ဦး">၁ ဦး (1 Guest)</option>
+                                    <option value="၂ ဦး" selected>၂ ဦး (2 Guests)</option>
+                                    <option value="၃ ဦး">၃ ဦး (3 Guests)</option>
+                                    <option value="မိသားစု">မိသားစု (Family)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Wedding Wish / Message -->
+                        <div>
+                            <label for="guest-wish" class="block myanmar-text text-sm font-medium text-charcoal mb-1">
+                                မင်္ဂလာဆုတောင်းစကား (Wedding Wish) <span class="text-red-500">*</span>
+                            </label>
+                            <textarea id="guest-wish" rows="3" required placeholder="သတို့သားနှင့် သတို့သမီးအတွက် အမှတ်တရ ဆုတောင်းစကားလေး ရေးပေးပါ..."
+                                      class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/35 focus:outline-none focus:ring-2 focus:ring-gold/50 text-sm myanmar-text"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit"
+                                class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-white font-medium text-sm sm:text-base shadow-lg hover:opacity-95 active:scale-[0.99] transition-all duration-300 myanmar-text">
+                            ဆုတောင်းစကား Preview တင်မည်
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right: Live Wishes Wall (5 Cols) -->
+            <div class="lg:col-span-5 bg-white/95 rounded-3xl p-6 sm:p-8 ornate-border">
+                <div class="flex items-center justify-between border-b border-gold/25 pb-4 mb-5">
+                    <div>
+                        <h3 class="myanmar-text text-lg font-bold text-charcoal">မင်္ဂလာဆုတောင်းလွှာများ</h3>
+                        <p class="text-xs text-sage-dark">Wedding Wishes &amp; Guestbook</p>
+                    </div>
+                    <span id="wishes-count" class="px-3 py-1 rounded-full bg-ivory border border-gold/30 text-xs font-semibold text-gold-dark">
+                        3 Wishes
+                    </span>
+                </div>
+
+                <!-- Scrollable Wishes Container -->
+                <div id="wishes-list" class="space-y-4 max-h-[430px] overflow-y-auto pr-1">
+                    <!-- Sample Wish 1 -->
+                    <div class="bg-ivory/90 rounded-2xl p-4 border border-gold/20">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="myanmar-text font-bold text-sm text-charcoal">ကိုသူရ &amp; မအိမွန်</span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-sage-light text-sage-dark myanmar-text">တက်ရောက်ပါမည်</span>
+                        </div>
+                        <p class="myanmar-text text-xs sm:text-sm text-charcoal/80">
+                            “မောင်အောင်အောင် နဲ့ မသီရိမေ တို့ နှစ်ဦးသား ရာသက်ပန် ပျော်ရွှင်ချမ်းမြေ့စွာနဲ့ အိုအောင်မင်းအောင် ပေါင်းဖက်နိုင်ကြပါစေလို့ ဆုမွန်ကောင်း တောင်းပေးလိုက်ပါတယ်!”
+                        </p>
+                    </div>
+
+                    <!-- Sample Wish 2 -->
+                    <div class="bg-ivory/90 rounded-2xl p-4 border border-gold/20">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="myanmar-text font-bold text-sm text-charcoal">Dr. ဇော်မင်းထွန်း</span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-sage-light text-sage-dark myanmar-text">တက်ရောက်ပါမည်</span>
+                        </div>
+                        <p class="myanmar-text text-xs sm:text-sm text-charcoal/80">
+                            “Congratulations to the lovely couple! Wishing you a lifetime of love and happiness.”
+                        </p>
+                    </div>
+
+                    <!-- Sample Wish 3 -->
+                    <div class="bg-ivory/90 rounded-2xl p-4 border border-gold/20">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="myanmar-text font-bold text-sm text-charcoal">မနှင်းဝတ်ရည်</span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-blush-light text-charcoal/80 myanmar-text">မတက်ရောက်နိုင်ပါ</span>
+                        </div>
+                        <p class="myanmar-text text-xs sm:text-sm text-charcoal/80">
+                            “နိုင်ငံခြားရောက်နေလို့ လူကိုယ်တိုင် မတက်ရောက်နိုင်ပေမယ့် စိတ်ထဲကနေ အမြဲဆုတောင်းပေးနေပါတယ်နော်။ Happy Wedding Day ပါ သူငယ်ချင်းတို့ရေ!”
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- FOOTER                                                    -->
+    <!-- ========================================================= -->
+    <footer class="py-10 px-4 text-center border-t border-gold/20 bg-cream/50 mt-8">
+        <p class="font-serif italic text-xl text-gold-dark">Aung Aung &amp; Thiri May</p>
+        <p class="myanmar-text text-xs sm:text-sm text-charcoal/70 mt-1">
+            ကြွရောက်ချီးမြှင့်ပေးကြသော မိတ်ဆွေသင်္ဂဟ အပေါင်းအား အထူးပင် ကျေးဇူးတင်ရှိပါသည်။
+        </p>
+        <p class="text-[11px] text-charcoal/50 mt-4">
+            #AungAndThiri2027 • Made with Love
+        </p>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIC (Countdown, RSVP, Calendar, Web Audio)   -->
+    <!-- ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ---------------------------------------------------------
+            // 1. LIVE COUNTDOWN TIMER (Target: Jan 24, 2027 09:00 AM)
+            // ---------------------------------------------------------
+            const weddingDate = new Date('2027-01-24T09:00:00+06:30').getTime();
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+
+                if (distance < 0) {
+                    document.getElementById('countdown-grid').innerHTML = `
+                        <div class="col-span-4 py-4 myanmar-text text-lg font-bold text-gold-dark">
+                            🎉 မင်္ဂလာအခမ်းအနား ကျင်းပနေပါပြီ 🎉
+                        </div>`;
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // ---------------------------------------------------------
+            // 2. TOAST NOTIFICATION HELPER
+            // ---------------------------------------------------------
+            let toastTimeout;
+            function showToast(message) {
+                const toastBox = document.getElementById('toast-box');
+                const toastMsg = document.getElementById('toast-message');
+                toastMsg.textContent = message;
+
+                toastBox.classList.remove('-translate-y-24', 'opacity-0');
+                toastBox.classList.add('translate-y-0', 'opacity-100');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastBox.classList.remove('translate-y-0', 'opacity-100');
+                    toastBox.classList.add('-translate-y-24', 'opacity-0');
+                }, 4000);
+            }
+
+            // ---------------------------------------------------------
+            // 3. ADD TO CALENDAR (.ICS FILE GENERATOR)
+            // ---------------------------------------------------------
+            const addCalendarBtn = document.getElementById('add-calendar-btn');
+            addCalendarBtn.addEventListener('click', () => {
+                const icsContent = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//Wedding Invitation//Aung Aung & Thiri May//EN',
+                    'BEGIN:VEVENT',
+                    'DTSTART:20270124T023000Z', // 09:00 AM MMT (UTC+6:30)
+                    'DTEND:20270124T043000Z',   // 11:00 AM MMT
+                    'SUMMARY:မောင်အောင်အောင် & မသီရိမေ မင်္ဂလာဧည့်ခံပွဲ (Wedding Reception)',
+                    'DESCRIPTION:မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနား - Lotte Hotel Yangon (Crystal Ballroom)',
+                    'LOCATION:Lotte Hotel Yangon, Pyay Road, Yangon, Myanmar',
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ].join('\r\n');
+
+                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', 'Aung-Thiri-Wedding.ics');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                showToast('Calendar ဖိုင်ကို Download ဆွဲပြီးပါပြီ။ ဖွင့်၍ Save နိုင်ပါသည်။');
+            });
+
+            // ---------------------------------------------------------
+            // 4. INTERACTIVE RSVP FORM & LIVE GUESTBOOK WALL
+            // ---------------------------------------------------------
+            const rsvpForm = document.getElementById('rsvp-form');
+            const wishesList = document.getElementById('wishes-list');
+            const wishesCountBadge = document.getElementById('wishes-count');
+            let totalWishes = 3;
+
+            rsvpForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nameInput = document.getElementById('guest-name');
+                const statusSelect = document.getElementById('attending-status');
+                const countSelect = document.getElementById('guest-count');
+                const wishInput = document.getElementById('guest-wish');
+
+                const guestName = nameInput.value.trim();
+                const status = statusSelect.value;
+                const guestCount = countSelect.value;
+                const wishText = wishInput.value.trim();
+
+                if (!guestName || !wishText) return;
+
+                // Escape HTML to prevent XSS
+                const escapeHTML = (str) => str.replace(/[&<>'"]/g, 
+                    tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag]));
+
+                const isAttending = status === 'တက်ရောက်ပါမည်';
+                const badgeClass = isAttending 
+                    ? 'bg-sage-light text-sage-dark' 
+                    : 'bg-blush-light text-charcoal/80';
+                const badgeLabel = isAttending ? `${status} (${guestCount})` : status;
+
+                // Create new wish card element
+                const newCard = document.createElement('div');
+                newCard.className = 'bg-ivory border border-gold/40 rounded-2xl p-4 shadow-sm transition-all duration-500';
+                newCard.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+                        <span class="myanmar-text font-bold text-sm text-charcoal">${escapeHTML(guestName)}</span>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full ${badgeClass} myanmar-text">${escapeHTML(badgeLabel)}</span>
+                    </div>
+                    <p class="myanmar-text text-xs sm:text-sm text-charcoal/85">“${escapeHTML(wishText)}”</p>
+                `;
+
+                // Prepend to top of guestbook list
+                wishesList.insertBefore(newCard, wishesList.firstChild);
+
+                totalWishes += 1;
+                wishesCountBadge.textContent = `${totalWishes} Wishes`;
+
+                // Reset form & notify user
+                rsvpForm.reset();
+                showToast(`ကျေးဇူးတင်ပါတယ် ${guestName} ခင်ဗျာ။ ဆုတောင်းစာ Preview တင်ပြီးပါပြီ!`);
+            });
+
+            // ---------------------------------------------------------
+            // 4B. GOOGLE FORM EMBED TOGGLE & PLACEHOLDER GUARD
+            // ---------------------------------------------------------
+            const GOOGLE_FORM_ID = 'YOUR_FORM_ID'; // Replace with your actual Google Form ID
+            const directFormLink = document.getElementById('google-form-direct-link');
+            const embeddedFormIframe = document.getElementById('google-form-iframe');
+            const embeddedFormContainer = document.getElementById('embedded-form-container');
+            const toggleEmbedBtn = document.getElementById('toggle-embed-form-btn');
+            const closeEmbedBtn = document.getElementById('close-embed-form-btn');
+            const embedBtnLabel = document.getElementById('embed-btn-label');
+
+            if (directFormLink) {
+                directFormLink.href = `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/viewform`;
+            }
+            if (embeddedFormIframe) {
+                embeddedFormIframe.src = `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/viewform?embedded=true`;
+            }
+
+            function setEmbeddedFormState(open) {
+                if (!embeddedFormContainer || !embedBtnLabel) return;
+                if (open) {
+                    if (GOOGLE_FORM_ID === 'YOUR_FORM_ID') {
+                        showToast('Google Form ID (YOUR_FORM_ID) ကို ကိုယ်ပိုင် Form ID ဖြင့် အစားထိုးထည့်သွင်းပေးပါ။');
+                    }
+                    embeddedFormContainer.classList.remove('hidden');
+                    embedBtnLabel.textContent = 'Form ကို ဝှက်ထားမည်';
+                } else {
+                    embeddedFormContainer.classList.add('hidden');
+                    embedBtnLabel.textContent = 'စာမျက်နှာထဲတွင် ဖြည့်မည်';
+                }
+            }
+
+            if (toggleEmbedBtn) {
+                toggleEmbedBtn.addEventListener('click', () => {
+                    const isHidden = embeddedFormContainer.classList.contains('hidden');
+                    setEmbeddedFormState(isHidden);
+                });
+            }
+
+            if (closeEmbedBtn) {
+                closeEmbedBtn.addEventListener('click', () => {
+                    setEmbeddedFormState(false);
+                });
+            }
+
+            // ---------------------------------------------------------
+            // 5. SUBTLE ROMANTIC CHIME SYNTHESIZER (Web Audio API)
+            // Note: To use your own MP3 song instead, replace this with:
+            // const audio = new Audio('your-wedding-song.mp3'); audio.loop = true;
+            // ---------------------------------------------------------
+            const musicBtn = document.getElementById('music-toggle-btn');
+            const iconOff = document.getElementById('icon-music-off');
+            const iconOn = document.getElementById('icon-music-on');
+            const musicTooltip = document.getElementById('music-tooltip');
+
+            let audioCtx = null;
+            let isPlaying = false;
+            let melodyInterval = null;
+
+            // Gentle romantic music-box arpeggio notes (C Major 9 / F Major 7)
+            const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
+                           349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00];
+            let noteIndex = 0;
+
+            function playMusicBoxNote(freq) {
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.85);
+            }
+
+            musicBtn.addEventListener('click', () => {
+                if (!isPlaying) {
+                    if (!audioCtx) {
+                        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+
+                    isPlaying = true;
+                    iconOff.classList.add('hidden');
+                    iconOn.classList.remove('hidden');
+                    if (musicTooltip) musicTooltip.textContent = '🎵 တေးဂီတ ဖွင့်ထားပါသည်';
+
+                    playMusicBoxNote(notes[noteIndex]);
+                    noteIndex = (noteIndex + 1) % notes.length;
+
+                    melodyInterval = setInterval(() => {
+                        playMusicBoxNote(notes[noteIndex]);
+                        noteIndex = (noteIndex + 1) % notes.length;
+                    }, 650);
+                } else {
+                    isPlaying = false;
+                    clearInterval(melodyInterval);
+                    iconOn.classList.add('hidden');
+                    iconOff.classList.remove('hidden');
+                    if (musicTooltip) musicTooltip.textContent = '🎵 နောက်ခံတေးဂီတ ဖွင့်ရန် နှိပ်ပါ';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
